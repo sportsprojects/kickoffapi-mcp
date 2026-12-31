@@ -6,14 +6,25 @@
 
 const readline = require('node:readline');
 
-const PROTOCOL_VERSION = '2024-11-05';
+const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
+const DEFAULT_PROTOCOL_VERSION = '2025-06-18';
 const SERVER_NAME = 'kickoffapi-mcp';
-const SERVER_VERSION = '1.0.1';
+const SERVER_VERSION = '1.0.2';
+
+const READ_ONLY_ANNOTATIONS = (title) => ({
+  title,
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: true,
+});
 
 const KICKOFF_TOOLS = [
   {
     name: 'get_live_scores',
+    title: 'Get Live Football Scores',
     description: 'Fetch real-time live football scores, current match minute, and scorelines across all active leagues.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Live Football Scores'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -24,7 +35,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_fixtures',
+    title: 'Get Football Fixtures',
     description: 'Get scheduled or historical football fixtures (1872–2027 archive) by date, league, or season, with teams, venues, and kick-off times.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Football Fixtures'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -37,7 +50,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_fixture_details',
+    title: 'Get Fixture Details',
     description: 'Get comprehensive match details including lineups, substitutions, goal events, cards, and match statistics.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Fixture Details'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -48,7 +63,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_standings',
+    title: 'Get League Standings',
     description: 'Get league table rankings, points, goal difference, form guide, and home/away splits.',
+    annotations: READ_ONLY_ANNOTATIONS('Get League Standings'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -60,7 +77,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_projections',
+    title: 'Get Match Projections',
     description: 'Get AI/statistical match projections including expected goals (xG), win/draw/loss probabilities, and Poisson/Dixon-Coles scoreline distributions.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Match Projections'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -72,7 +91,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_team_stats',
+    title: 'Get Team Statistics',
     description: 'Get team performance metrics including recent form, goals scored/conceded averages, clean sheets, and head-to-head records.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Team Statistics'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -84,10 +105,12 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_player_stats',
+    title: 'Get Player Profile & Career',
     description:
       "Get a player's profile and club history: name, date of birth, nationality and the clubs they have played for. " +
       "Goals, assists, minutes and shots are PER MATCH, not per player - use get_fixture_details for a fixture's " +
       'statistics, and the /topscorers and /topassists leaderboards for goals and assists over a season.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Player Profile & Career'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -99,7 +122,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_odds',
+    title: 'Get Match Odds',
     description: 'Get real-time betting odds (1X2 match winner, Over/Under 2.5 goals, Both Teams to Score) across major bookmakers, optionally including KickoffAPI Dixon-Coles fair odds.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Match Odds'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -112,7 +137,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'search_teams_and_leagues',
+    title: 'Search Teams & Leagues',
     description: 'Search for football teams, leagues, competitions, and venues by name to discover IDs and slugs.',
+    annotations: READ_ONLY_ANNOTATIONS('Search Teams & Leagues'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -124,7 +151,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_season_sim',
+    title: 'Get Season Simulation',
     description: 'Get Monte Carlo season simulation results, title race probabilities, top 4 qualification chances, and relegation risks.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Season Simulation'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -136,7 +165,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_xg',
+    title: 'Calculate Expected Goals (xG)',
     description: 'Calculate expected goals (xG) for a specific shot or match using the KickoffAPI gradient-boosted xG model.',
+    annotations: READ_ONLY_ANNOTATIONS('Calculate Expected Goals (xG)'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -151,7 +182,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_value_bets',
+    title: 'Get Value Betting Edges',
     description: 'Find market betting opportunities where statistical model probability exceeds bookmaker implied probability (positive Expected Value / EV).',
+    annotations: READ_ONLY_ANNOTATIONS('Get Value Betting Edges'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -163,7 +196,9 @@ const KICKOFF_TOOLS = [
   },
   {
     name: 'get_fixture_insights',
+    title: 'Get Fixture Insights',
     description: 'Retrieve statistical match insights, head-to-head simulations, form trajectories, and projected score probabilities for an upcoming fixture.',
+    annotations: READ_ONLY_ANNOTATIONS('Get Fixture Insights'),
     inputSchema: {
       type: 'object',
       properties: {
@@ -358,11 +393,15 @@ async function handleMessage(body) {
 
   switch (method) {
     case 'initialize': {
+      const requested = params?.protocolVersion;
+      const negotiated = SUPPORTED_PROTOCOL_VERSIONS.includes(requested)
+        ? requested
+        : DEFAULT_PROTOCOL_VERSION;
       return {
         jsonrpc: '2.0',
         id,
         result: {
-          protocolVersion: PROTOCOL_VERSION,
+          protocolVersion: negotiated,
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: SERVER_NAME, version: SERVER_VERSION },
         },
@@ -424,7 +463,7 @@ function start() {
     }
   });
 
-  process.stderr.write(`[kickoffapi-mcp] Server started (stdio mode). Protocol: ${PROTOCOL_VERSION}\n`);
+  process.stderr.write(`[kickoffapi-mcp] Server started (stdio mode). Protocol: ${DEFAULT_PROTOCOL_VERSION}\n`);
 }
 
 if (require.main === module) {

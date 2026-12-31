@@ -1,10 +1,23 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sportsprojects/kickoffapi-mcp",
-  "title": "KickoffAPI Football Data",
-  "description": "Live football scores, fixtures, standings, odds and xG via the KickoffAPI football data API.",
-  "version": "1.0.0",
+  "title": "KickoffAPI",
+  "description": "Live football scores, 1,245+ leagues across 171 countries, 1872–2027 archive, standings, odds and xG via KickoffAPI.",
+  "version": "1.0.2",
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.kickoffapi.com/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "Your KickoffAPI API key (free tier at kickoffapi.com/pricing.html)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    },
     {
       "type": "sse",
       "url": "https://api.kickoffapi.com/mcp/sse",
