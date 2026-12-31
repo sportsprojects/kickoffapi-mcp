@@ -1,5 +1,7 @@
 # KickoffAPI MCP Server
 
+[![sportsprojects/kickoffapi-mcp MCP server](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp)
+
 Official Model Context Protocol (MCP) server for [KickoffAPI](https://kickoffapi.com) — real-time football scores, **1,245+ leagues across 171 countries**, **1872–2027 historical archives**, standings, lineups, odds, player stats, and xG/Dixon-Coles projections for AI agents, Claude Desktop, Cursor, Claude Code, and any MCP client.
 
 We built KickoffAPI with flat-rate tiers and all 1,245+ leagues unlocked on every plan — no per-league upsells, and a free tier with **100 calls/day** (no credit card required).
@@ -87,6 +89,10 @@ asyncio.run(main())
 - **Python SDK:** `pip install kickoffapi` ([PyPI](https://pypi.org/project/kickoffapi/))
 - **React Widgets:** `npm i @kickoffapi/widgets-react` ([npm](https://www.npmjs.com/package/@kickoffapi/widgets-react))
 - **Vue Widgets:** `npm i @kickoffapi/widgets-vue` ([npm](https://www.npmjs.com/package/@kickoffapi/widgets-vue))
+
+## Try online on Glama
+
+Browse our tools, check the live quality score, and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector) on our [Glama MCP server listing](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp).
 
 ## Registry metadata
 
