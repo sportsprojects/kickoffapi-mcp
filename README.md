@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://kickoffapi.com">
+    <img src="https://raw.githubusercontent.com/sportsprojects/kickoffapi-mcp/main/assets/kickoffapi-logo.png" alt="KickoffAPI" width="320" />
+  </a>
+</p>
+
 # KickoffAPI MCP Server
 
 [![sportsprojects/kickoffapi-mcp MCP server](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp)
