@@ -7,6 +7,8 @@
 # KickoffAPI MCP Server
 
 [![sportsprojects/kickoffapi-mcp MCP server](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sportsprojects/kickoffapi-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sportsprojects-kickoffapi-mcp-4fca67da/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sportsprojects-kickoffapi-mcp-4fca67da)
+
 
 Official Model Context Protocol (MCP) server for [KickoffAPI](https://kickoffapi.com) — real-time football scores, **1,245+ leagues across 171 countries**, **1872–2027 historical archives**, standings, lineups, odds, player stats, and xG/Dixon-Coles projections for AI agents, Claude Desktop, Cursor, Claude Code, and any MCP client.
 
