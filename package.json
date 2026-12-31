@@ -1,0 +1,40 @@
+{
+  "name": "@kickoffapi/mcp",
+  "version": "1.0.1",
+  "description": "Model Context Protocol (MCP) server for KickoffAPI football data, odds, and predictions",
+  "main": "index.js",
+  "bin": {
+    "kickoffapi-mcp": "bin.js"
+  },
+  "files": [
+    "bin.js",
+    "index.js",
+    "README.md"
+  ],
+  "homepage": "https://kickoffapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sportsprojects/kickoffapi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sportsprojects/kickoffapi-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kickoffapi",
+    "football",
+    "soccer",
+    "ai-agent",
+    "claude",
+    "cursor"
+  ],
+  "author": "KickoffAPI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
